@@ -1,0 +1,25 @@
+name: 23 - Values from step to step and job to job
+
+on: workflow_dispatch
+
+jobs:
+    make-version:
+        runs-on: ubuntu-latest
+        outputs:                                     # what the next job may read
+            version: ${{ steps.number.outputs.version }}
+        steps:
+            - name: make a version number
+              id: number
+              run: echo "version=1.0.$GITHUB_RUN_NUMBER" >> "$GITHUB_OUTPUT"
+            - name: use it in the next step
+              run: echo "This is version ${{ steps.number.outputs.version }}"
+            - name: keep a value for all later steps
+              run: echo "CITY=Hyderabad" >> "$GITHUB_ENV"
+            - name: read it
+              run: echo "City is $CITY"
+    use-version:
+        needs: make-version
+        runs-on: ubuntu-latest
+        steps:
+            - run: echo "The other job made version ${{ needs.make-version.outputs.version }}"
+            - run: echo "City here is [$CITY]"

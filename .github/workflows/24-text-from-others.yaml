@@ -1,0 +1,19 @@
+name: 24 - Text that somebody else typed
+
+on:
+    workflow_dispatch:
+        inputs:
+            title:
+                description: A title, as a stranger could write it
+                required: true
+
+jobs:
+    greet:
+        runs-on: ubuntu-latest
+        steps:
+            - name: wrong, the text becomes part of the script
+              run: echo "Title - ${{ inputs.title }}"
+            - name: right, the text stays a value
+              env:
+                TITLE: ${{ inputs.title }}
+              run: echo "Title - $TITLE"
