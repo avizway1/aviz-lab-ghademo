@@ -44,7 +44,7 @@ def info():
 
 @app.route("/api/total")
 def total():
-    return jsonify(total=eval(request.args["sum"]))
+    return jsonify(total=sum(request.args.getlist("price", type=int)))
 
 
 if __name__ == "__main__":
