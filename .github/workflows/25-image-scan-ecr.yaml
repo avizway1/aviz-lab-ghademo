@@ -1,0 +1,43 @@
+name: 25 - Image scan with Trivy, for ECR
+
+# The scan of file 17, for the image that file 14 has pushed to ECR.
+on:
+    workflow_dispatch:
+    workflow_run:
+        workflows: ["14 - build and deploy image to ecr service"]
+        types: [completed]
+        branches: [main]
+
+permissions:
+    id-token: write
+    contents: read
+
+jobs:
+    scan-image:
+        if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v7
+
+            - name: Configure AWS OIDC Credentials
+              uses: aws-actions/configure-aws-credentials@v6.3.0
+              with:
+                aws-region: ${{ vars.AWS_REGION }}
+                role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+                mask-aws-account-id: true
+
+            - name: Login to ECR service
+              id: login-ecr
+              uses: aws-actions/amazon-ecr-login@v2
+
+            - name: Run Trivy vulnerability scanner
+              uses: aquasecurity/trivy-action@v0.36.0
+              with:
+                image-ref: ${{ steps.login-ecr.outputs.registry }}/aviz-lab-gha-app:${{ github.event.workflow_run.head_sha || github.sha }}
+                format: 'table'
+                exit-code: '1'
+                ignore-unfixed: true
+                vuln-type: 'os,library'
+                severity: 'CRITICAL,HIGH'
+                trivyignores: .trivyignore
