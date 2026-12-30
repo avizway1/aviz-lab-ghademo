@@ -1,6 +1,5 @@
 """Simple Flask app used for GitHub Actions learning demos."""
 
-import json
 import os
 import platform
 import socket
