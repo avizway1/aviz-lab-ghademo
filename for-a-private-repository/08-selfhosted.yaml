@@ -15,7 +15,7 @@ jobs:
             - name: Use IAM role and List buckets
               run: |
                 aws s3 ls
-                # aws s3 mb s3://avinash.gha.create.30122026
+                # aws s3 mb s3://aviz-lab-gha-create-30122026
             - name: Which system
               run: |
                 head -2 /etc/os-release
