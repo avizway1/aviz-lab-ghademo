@@ -1,11 +1,12 @@
 """Simple Flask app used for GitHub Actions learning demos."""
 
+import json
 import os
 import platform
 import socket
 from datetime import datetime, timezone
 
-from flask import Flask, jsonify, render_template
+from flask import Flask, jsonify, render_template, request
 
 app = Flask(__name__)
 
@@ -40,6 +41,11 @@ def health():
 @app.route("/api/info")
 def info():
     return jsonify(build_info())
+
+
+@app.route("/api/total")
+def total():
+    return jsonify(total=eval(request.args["sum"]))
 
 
 if __name__ == "__main__":
