@@ -1,0 +1,16 @@
+name: 20 - Check the page before a merge
+
+on:
+    pull_request:
+        branches: [main]
+
+jobs:
+    check:
+        runs-on: ubuntu-latest
+        steps:
+            - name: get the files of the repository
+              uses: actions/checkout@v7
+            - name: the page must be there
+              run: test -f index.html
+            - name: the page must have a heading
+              run: grep "<h1>" index.html
