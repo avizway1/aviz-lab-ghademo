@@ -1,0 +1,47 @@
+name: 19 - SonarCloud Code Quality
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  sonarcloud:
+    name: SonarCloud Analysis
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Checkout your code
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # Required by SonarCloud to analyse git history
+
+      # Step 2: Setup Python
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      # Step 3: Install dependencies
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r python-app/requirements.txt
+          pip install pytest pytest-cov
+
+      # Step 4: Run tests with coverage
+      # pytest needs the path to the tests. No "|| true": a failing test must fail the step.
+      - name: Run tests with coverage
+        run: |
+          pytest python-app/tests --cov=. --cov-report=xml --cov-report=term-missing
+
+      # Step 5: SonarCloud Scan
+      # sonarcloud-github-action is archived; this is its replacement
+      - name: SonarQube Cloud Scan
+        uses: SonarSource/sonarqube-scan-action@v9
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
