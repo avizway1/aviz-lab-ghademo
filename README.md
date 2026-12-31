@@ -41,7 +41,7 @@ gh workflow disable 11-deployto-ec2.yml
 
 The two big examples have repositories of their own:
 
-- [aviz-lab-todo](https://github.com/avizway1/aviz-lab-todo): from a push to Amazon ECS (`ecs-capstone.yaml`, Lab 33-C)
+- [aviz-lab-todo](https://github.com/avizway1/aviz-lab-todo): from a push to Amazon ECS (`ecs-deploy.yaml`, Lab 33-C)
 - [aviz-lab-eksdemo](https://github.com/avizway1/aviz-lab-eksdemo): five services on Amazon EKS (`ci-cd.yml`, Chapter 35)
 
 ## Extra examples of the book
